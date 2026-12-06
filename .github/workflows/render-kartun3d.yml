@@ -99,7 +99,7 @@ jobs:
           cat list.txt
           ffmpeg -hide_banner -loglevel error -f concat -safe 0 -i list.txt -c copy joined.mp4
           ffprobe -v error -show_entries format=duration -of csv=p=0 joined.mp4
-      - name: mux audio (mix: music +3 dB, sfx -6 dB, voice unchanged)
+      - name: mux audio (music +3 dB, sfx -6 dB, voice unchanged)
         run: |
           set -e
           ffmpeg -hide_banner -loglevel error -i joined.mp4 -i audio/mix.mp3 \
