@@ -42,7 +42,7 @@ export const CaptionsGreen: React.FC = () => {
   const pop = age <= 5 ? (age <= 1 ? 0.85 : age <= 2 ? 1.06 : 1.0) : 1.0;
   let size = 0.032 * H;
   while (measure(cap.text, size) > MAXW && size > 24) size -= 2;
-  const top = 0.715 * H;
+  const top = 0.715 * H - size * 0.62;
   return (
     <AbsoluteFill style={{ backgroundColor: "#00FF00" }}>
       <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: top }}>
