@@ -9,10 +9,11 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { AbsoluteFill } from "remotion";
 import {
-  clamp, lerp, smoother, envAt, shotAt, robotAt, blinkAt, sweepAt,
+  clamp, lerp, smoother, envAt, shotAt,
   SEED_SPOT, CRACK, TREE_SPOT, TOTAL,
 } from "./story";
 import type { Env } from "./story";
+import { Robot, LilRobot } from "./toon";
 
 /* ---------- util deterministik ---------- */
 const rng = (seed: number) => () => {
@@ -649,152 +650,6 @@ const Butterflies: React.FC<{ env: Env; frame: number }> = ({ env, frame }) => {
   );
 };
 
-/* ---------- robot ---------- */
-type RobotMeshProps = {
-  armA: number; armB: number; elbA: number; elbB: number;
-  eye: number; tilt: number; night: number; frame: number;
-  handSeed: boolean; broom: number; scale?: number;
-};
-
-const RobotMesh: React.FC<RobotMeshProps> = ({ armA, armB, elbA, elbB, eye, tilt, night, frame, handSeed, broom, scale = 1 }) => {
-  const cream = useMemo(() => new THREE.MeshStandardMaterial({ color: "#f4ead9", roughness: 0.45, metalness: 0.05 }), []);
-  const grey = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b7b4ae", roughness: 0.6, metalness: 0.1 }), []);
-  const dark = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2b2f36", roughness: 0.5, metalness: 0.1 }), []);
-  const accent = useMemo(() => new THREE.MeshStandardMaterial({ color: "#37c3ae", roughness: 0.4, emissive: "#0d4d44", emissiveIntensity: 0.5 }), []);
-  const white = useMemo(() => new THREE.MeshStandardMaterial({ color: "#fdfdff", roughness: 0.3 }), []);
-  const pupil = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1a1c22", roughness: 0.35 }), []);
-  const woodM = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8a6b45", roughness: 0.9 }), []);
-  const strawM = useMemo(() => new THREE.MeshStandardMaterial({ color: "#d9bc6c", roughness: 0.95 }), []);
-  const seedM = useMemo(() => new THREE.MeshStandardMaterial({ color: "#5cd34c", roughness: 0.5, emissive: "#2a7a1c", emissiveIntensity: 0.7 }), []);
-  const upper = useMemo(() => new THREE.CapsuleGeometry(0.05, 0.24, 4, 10), []);
-  const fore = useMemo(() => new THREE.CapsuleGeometry(0.045, 0.2, 4, 10), []);
-  const hand = useMemo(() => new THREE.SphereGeometry(0.082, 10, 8), []);
-  const eyeBall = useMemo(() => new THREE.SphereGeometry(0.075, 12, 10), []);
-  const pup = useMemo(() => new THREE.SphereGeometry(0.043, 10, 8), []);
-  const lift = useMemo(() => new THREE.Color("#3fd7c0"), []);
-
-  const blink = blinkAt(frame);
-  const openness = clamp((1 - blink) * (0.86 + 0.2 * (eye - 1)), 0.06, 1.35);
-  lift.set(night > 0.35 ? "#7ef0dc" : "#3fd7c0");
-  accent.emissiveIntensity = 0.35 + night * 1.6;
-
-  const arm = (side: number, sh: number, el: number) => (
-    <group position={[side * 0.40, 0.06, 0]} rotation={[sh, 0, side * 0.06]}>
-      <mesh geometry={upper} material={cream} position={[0, -0.16, 0]} />
-      <group position={[0, -0.32, 0]} rotation={[el, 0, 0]}>
-        <mesh geometry={fore} material={cream} position={[0, -0.13, 0]} />
-        <group position={[0, -0.27, 0]}>
-          <mesh geometry={hand} material={grey} />
-          {side > 0 && broom > 0.12 ? (
-            <group rotation={[0.3 + sweepAt(frame) * 0.42 * (broom > 0.4 ? 1 : 0.2), 0, 0]} scale={[1, 0.4 + broom * 0.6, 1]}>
-              <mesh material={woodM} position={[0, -0.3, 0]}>
-                <cylinderGeometry args={[0.022, 0.024, 0.62, 8]} />
-              </mesh>
-              <mesh material={strawM} position={[0, -0.63, 0]}>
-                <boxGeometry args={[0.3, 0.13, 0.08]} />
-              </mesh>
-            </group>
-          ) : null}
-          {side > 0 && handSeed ? (
-            <mesh geometry={hand} material={seedM} position={[0, -0.1, -0.02]} scale={0.72} />
-          ) : null}
-        </group>
-      </group>
-    </group>
-  );
-
-  return (
-    <group scale={[scale, scale, scale]}>
-      {/* badan */}
-      <mesh material={cream} scale={[1, 0.9, 1]}>
-        <sphereGeometry args={[0.40, 18, 14]} />
-      </mesh>
-      <mesh material={accent} position={[0, 0.0, -0.345]}>
-        <boxGeometry args={[0.28, 0.2, 0.06]} />
-      </mesh>
-      <mesh material={grey} position={[0, -0.08, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.39, 0.032, 8, 22]} />
-      </mesh>
-      <mesh material={grey} position={[0, -0.34, 0]}>
-        <cylinderGeometry args={[0.35, 0.45, 0.24, 16]} />
-      </mesh>
-      {/* glow melayang */}
-      <mesh position={[0, -0.5, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[0.52, 16]} />
-        <meshBasicMaterial color="#5ce6d2" transparent opacity={0.16 + 0.07 * Math.sin(frame * 0.25)} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
-      </mesh>
-      {/* kepala */}
-      <group position={[0, 0.44, 0]} rotation={[-tilt, 0, 0]}>
-        <mesh material={cream}>
-          <sphereGeometry args={[0.285, 18, 14]} />
-        </mesh>
-        <mesh material={grey} position={[-0.275, 0.05, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.055, 0.055, 0.07, 10]} />
-        </mesh>
-        <mesh material={grey} position={[0.275, 0.05, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.055, 0.055, 0.07, 10]} />
-        </mesh>
-        <mesh material={dark} position={[0, 0.02, -0.215]}>
-          <boxGeometry args={[0.40, 0.185, 0.14]} />
-        </mesh>
-        {[-0.105, 0.105].map((ex, i) => (
-          <group key={i} position={[ex, 0.045, -0.275]} scale={[1, openness, 1]}>
-            <mesh geometry={eyeBall} material={white} />
-            <mesh geometry={pup} material={pupil} position={[0, 0, -0.045]} />
-            <mesh geometry={pup} material={white} position={[-0.014, 0.016, -0.062]} scale={0.3} />
-          </group>
-        ))}
-        {/* antena + lampu */}
-        <mesh material={grey} position={[0, 0.31, 0.03]}>
-          <cylinderGeometry args={[0.018, 0.018, 0.17, 6]} />
-        </mesh>
-        <mesh material={accent} position={[0, 0.41, 0.03]}>
-          <sphereGeometry args={[0.058, 10, 8]} />
-        </mesh>
-      </group>
-      {arm(-1, armA, elbA)}
-      {arm(1, armB, elbB)}
-    </group>
-  );
-};
-
-const Robot: React.FC<{ frame: number; env: Env }> = ({ frame, env }) => {
-  const r = robotAt(frame);
-  const bob = Math.sin(frame * 0.09) * 0.022 + Math.sin(frame * 0.21) * 0.008;
-  const spin = frame >= 1370 && frame <= 1468 ? smoother((frame - 1370) / 72) * Math.PI * 2 : frame > 1468 ? Math.PI * 2 : 0;
-  return (
-    <group position={[r.x, r.y + bob, r.z]} rotation={[-r.lean, r.ry + spin, 0]}>
-      <RobotMesh
-        armA={r.armA} armB={r.armB} elbA={r.elbA} elbB={r.elbB}
-        eye={r.eye} tilt={r.tilt} night={env.night} frame={frame}
-        handSeed={r.seed > 0.5} broom={r.broom}
-      />
-      <ShadowDisc r={0.55} o={0.3} />
-      {/* lampu hangat kecil di tanah saat malam */}
-      {env.night > 0.4 ? (
-        <pointLight position={[0, 0.3, 0]} color="#7ef0dc" intensity={env.night * 2.4} distance={7.5} decay={1.6} />
-      ) : null}
-    </group>
-  );
-};
-
-const LilRobot: React.FC<{ env: Env; frame: number; x: number; z: number; ry: number; delay: number; k: number }> = ({ env, frame, x, z, ry, delay, k }) => {
-  const show = clamp((env.robots - delay) / 0.35, 0, 1);
-  if (show <= 0.02) return null;
-  const bob = Math.sin(frame * 0.1 + k) * 0.03;
-  const planting = frame > 1560 + k * 12;
-  return (
-    <group position={[x, 0.5 * show + bob, z]} rotation={[0, ry, 0]} scale={[show, show, show]}>
-      <RobotMesh
-        armA={planting ? 0.35 : 0.45} armB={planting ? 1.4 : 0.5} elbA={0.3} elbB={planting ? 0.2 : 0.35}
-        eye={1.2} tilt={planting ? 0.3 : 0.08} night={env.night} frame={frame + k * 7}
-        handSeed={!planting} broom={0} scale={0.92}
-      />
-      <ShadowDisc r={0.5} o={0.26 * show} />
-    </group>
-  );
-};
-
 /* ---------- tunas & biji yang sudah ditanam ---------- */
 const Sprout: React.FC<{ env: Env; frame: number }> = ({ env, frame }) => {
   const leafM = useMemo(() => new THREE.MeshStandardMaterial({ color: "#6cc45a", roughness: 0.85, side: THREE.DoubleSide }), []);
@@ -916,12 +771,13 @@ const Rig: React.FC<{ frame: number; env: Env }> = ({ frame, env }) => {
   fog.far = lerp(env.fogFar, 160, 1 - clamp(env.fog, 0, 1));
   return (
     <group>
-      <ambientLight intensity={env.amb * 1.15} color={env.ambCol} />
-      <hemisphereLight args={[env.skyMid as unknown as THREE.ColorRepresentation, "#6d6a5c", env.hem]} />
+      {/* reference look: low warm sun (long shadows), cool blue shade, hazy horizon */}
+      <ambientLight intensity={env.amb * 0.8} color="#8eb2da" />
+      <hemisphereLight args={["#8fb0d4" as unknown as THREE.ColorRepresentation, "#39362f", env.hem * 0.68]} />
       <directionalLight
-        position={[env.sunPos[0] * 2.2, env.sunPos[1] * 2.2 + 0.6, env.sunPos[2] * 2.2]}
-        intensity={env.sun * 1.5}
-        color={env.sunCol}
+        position={[env.sunPos[0] * 2.6, 2.1, env.sunPos[2] * 2.6]}
+        intensity={env.sun * 1.75}
+        color={env.night > 0.45 ? "#a9c6ff" : "#ffc98a"}
       />
     </group>
   );
