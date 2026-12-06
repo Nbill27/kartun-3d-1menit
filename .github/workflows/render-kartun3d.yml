@@ -45,9 +45,11 @@ jobs:
             --log=verbose
       - name: verify chunk
         run: |
-          ffprobe -v error -select_streams v:0 \
-            -show_entries stream=width,height,nb_frames,r_frame_rate \
-            -show_entries format=duration -of default=nw=1 chunk-${{ matrix.job }}.mp4
+          set -e
+          [ -s chunk-${{ matrix.job }}.mp4 ] || { echo "chunk missing"; exit 1; }
+          SZ=$(stat -c %s chunk-${{ matrix.job }}.mp4)
+          echo "chunk-${{ matrix.job }}.mp4 = $SZ bytes"
+          [ "$SZ" -gt 200000 ] || { echo "chunk suspiciously small"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.job }}
@@ -71,6 +73,12 @@ jobs:
         run: |
           npx remotion render Kartun3DCaptions kartun-3d-captions-green.mp4 \
             --scale=1.3333333333333333 --concurrency=2 --log=verbose
+      - name: verify captions clip
+        run: |
+          set -e
+          SZ=$(stat -c %s kartun-3d-captions-green.mp4)
+          echo "captions clip = $SZ bytes"
+          [ "$SZ" -gt 200000 ] || { echo "captions clip suspiciously small"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: captions
@@ -88,6 +96,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: chunks
+      - name: install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: concat chunks
         run: |
           set -e
