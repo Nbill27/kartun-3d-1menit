@@ -300,7 +300,7 @@ export const Robot: React.FC<{ frame: number; env: Env }> = ({ frame, env }) => 
         variant={0}
       />
       <LongShadow w={0.9} o={0.34} rot={-0.55} />
-      {env.night > 0.4 ? <pointLight position={[0, 0.3, 0]} color="#8fc7ff" intensity={env.night * 0.9} distance={4.2} decay={1.8} /> : null}
+      {env.night > 0.4 ? <pointLight position={[0, 1.05, 0.35]} color="#9ecbff" intensity={env.night * 0.42} distance={3.2} decay={2} /> : null}
     </group>
   );
 };
