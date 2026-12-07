@@ -11,19 +11,21 @@ DUR = TOTAL_F / FPS           # 60.0 s
 N = int(round(DUR * SR))
 OUT = os.path.dirname(os.path.abspath(__file__))
 
-VOICE = "en-US-AndrewNeural"
+VOICE = "en-US-GuyNeural"
+RATE = "+14%"
+PITCH = "+3Hz"
 LINES = [
-    (6,    "The city was all grey."),
-    (84,   "Dust, dust, and more dust. The little sweeper swept it all."),
-    (170,  "Then one day, deep in the dust, something began to shine."),
-    (330,  "A seed. The very last seed in the whole city."),
-    (500,  "So the sweeper planted it in a crack in the pavement."),
-    (672,  "That night the sky opened, and the rain came down."),
-    (920,  "By morning, the seed had woken up."),
-    (1085, "It grew, and the grey city started to breathe."),
-    (1295, "Green spread through every street and every crack."),
-    (1500, "And the little sweeper was not alone any more."),
-    (1682, "Colour came back to the city."),
+    (6,    "Nobody plants anything in this city."),
+    (84,   "This guy sweeps dust. All day long."),
+    (170,  "Then one day, he found something in the dust."),
+    (330,  "A seed. The last one in the whole city."),
+    (500,  "So he did the one thing this city never does."),
+    (672,  "He planted it. Right in a crack. The city laughed."),
+    (920,  "Then the sky opened. Rain. All night."),
+    (1085, "Next morning, that crack was green."),
+    (1295, "Then the street. Then the whole city."),
+    (1500, "Turns out one tiny seed beats a whole city."),
+    (1682, "One seed. That is all it took."),
 ]
 
 
@@ -50,7 +52,7 @@ timeline = []
 for i, (f0, text) in enumerate(LINES):
     mp3 = os.path.join(OUT, "lines", "L%02d.mp3" % i)
     if not os.path.exists(mp3):
-        sh('edge-tts --voice %s --text "%s" --write-media "%s"' % (VOICE, text, mp3))
+        sh('edge-tts --voice %s --rate=%s --pitch=%s --text "%s" --write-media "%s"' % (VOICE, RATE, PITCH, text, mp3))
     if not os.path.exists(mp3):
         sys.exit("voice line %d failed: %s" % (i, text))
     d = dur_of(mp3)
