@@ -63,7 +63,7 @@ export const Kartun3D: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#070a0e" }}>
-      <AbsoluteFill style={{ transform: "scale(" + punch + ")", filter: "contrast(1.17) saturate(1.34) brightness(1.06)" }}>
+      <AbsoluteFill style={{ transform: "scale(" + punch + ")", filter: "contrast(1.2) saturate(1.42) brightness(1.16)" }}>
         <World3D frame={frame} />
       </AbsoluteFill>
 
