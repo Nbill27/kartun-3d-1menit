@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { useMemo } from "react";
 import { ThreeCanvas } from "@remotion/three";
+import { TEX } from "./textures";
 import { useThree } from "@react-three/fiber";
 import { AbsoluteFill } from "remotion";
 import {
@@ -171,11 +172,15 @@ const Ground: React.FC = () => {
   }, []);
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} material={m}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} material={m} receiveShadow>
         <planeGeometry args={[90, 90]} />
       </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.014, 0]} receiveShadow>
+        <planeGeometry args={[90, 90]} />
+        <meshStandardMaterial map={TEX.asphalt()} roughness={0.92} color="#cfcac2" />
+      </mesh>
       {tiles.map((t, i) => (
-        <mesh key={i} geometry={tileG} material={t.alt ? tileM : tileM2} position={[t.x, t.y, t.z]} />
+        <mesh key={i} geometry={tileG} material={t.alt ? tileM : tileM2} position={[t.x, t.y, t.z]} receiveShadow />
       ))}
       {/* celah + tanah: tempat biji ditanam */}
       <mesh position={[CRACK[0], 0.028, CRACK[2]]} rotation={[0, 0.12, 0]}>
@@ -829,7 +834,19 @@ const Rig: React.FC<{ frame: number; env: Env }> = ({ frame, env }) => {
         position={[env.sunPos[0] * 2.6, 2.1, env.sunPos[2] * 2.6]}
         intensity={env.sun * 1.75}
         color={env.night > 0.45 ? "#a9c6ff" : "#ffc98a"}
+        castShadow
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
+        shadow-bias={-0.0006}
+        shadow-camera-left={-13}
+        shadow-camera-right={13}
+        shadow-camera-top={13}
+        shadow-camera-bottom={-13}
+        shadow-camera-near={0.5}
+        shadow-camera-far={46}
       />
+      {/* warm counter-fill so the blue night keeps some warm skin on the set */}
+      <directionalLight position={[-2.4, 1.3, -3.2]} intensity={0.38 + env.sun * 0.2} color="#ff9c5c" />
     </group>
   );
 };
@@ -843,6 +860,7 @@ export const World3D: React.FC<{ frame: number }> = ({ frame }) => {
       <ThreeCanvas
         width={1080}
         height={1920}
+        shadows
         gl={{ antialias: true, powerPreference: "high-performance" }}
         camera={{ fov: 50, near: 0.1, far: 400, position: [3, 2, 5] }}
       >
