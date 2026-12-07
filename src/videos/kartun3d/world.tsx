@@ -731,6 +731,57 @@ const World: React.FC<{ frame: number; env: Env }> = ({ frame, env }) => {
       <LilRobot env={env} frame={frame} x={-4.2} z={-1.1} ry={-0.8} delay={0.05} k={0} />
       <LilRobot env={env} frame={frame} x={2.2} z={-0.6} ry={1.2} delay={0.3} k={1} />
       <LilRobot env={env} frame={frame} x={4.6} z={-1.4} ry={0.4} delay={0.55} k={2} />
+      {/* set dressing: street lamps, bins, wires, puddles, posters (a lived-in street) */}
+      <group>
+        {([[-2.5, 0.55], [0.6, 0.4], [2.9, 0.5]] as [number, number][]).map((lp, i) => (
+          <group key={"lp" + i} position={[lp[0], 0, -0.95]}>
+            <mesh position={[0, 1.35, 0]}>
+              <cylinderGeometry args={[0.045, 0.06, 2.7, 8]} />
+              <meshStandardMaterial color="#3a3d42" roughness={0.7} metalness={0.2} />
+            </mesh>
+            <mesh position={[0, 2.72, 0.14]} rotation={[0.35, 0, 0]}>
+              <boxGeometry args={[0.3, 0.14, 0.42]} />
+              <meshStandardMaterial color="#4a4e54" roughness={0.6} />
+            </mesh>
+            <mesh position={[0, 2.64, 0.3]} rotation={[0.35, 0, 0]}>
+              <boxGeometry args={[0.26, 0.06, 0.3]} />
+              <meshStandardMaterial color="#ffd9a0" emissive="#ffb85c" emissiveIntensity={lp[1] * (0.6 + env.night * 2.4)} />
+            </mesh>
+          </group>
+        ))}
+        {([[-1.75, "#5a4b46"], [2.15, "#4b5a52"]] as [number, string][]).map((bp, i) => (
+          <mesh key={"bn" + i} position={[bp[0], 0.26, -0.62]}>
+            <cylinderGeometry args={[0.17, 0.15, 0.52, 12]} />
+            <meshStandardMaterial color={bp[1]} roughness={0.85} />
+          </mesh>
+        ))}
+        <mesh position={[1.15, 0.44, -0.92]}>
+          <boxGeometry args={[0.34, 0.86, 0.26]} />
+          <meshStandardMaterial color="#6d3f3a" roughness={0.8} />
+        </mesh>
+        {([[-2.4, -0.9], [3.0, -0.9]] as [number, number][]).map((wp, i) => (
+          <mesh key={"wr" + i} position={[wp[0], 2.35, wp[1]]} rotation={[0, 0, 1.5708]}>
+            <cylinderGeometry args={[0.012, 0.012, 5.4, 6]} />
+            <meshStandardMaterial color="#20242a" />
+          </mesh>
+        ))}
+        {([[-0.5, 0.35, 0.42], [1.75, 0.12, 0.55], [-1.95, 0.05, 0.48]] as [number, number, number][]).map((pp, i) => (
+          <mesh key={"pd" + i} position={[pp[0], 0.012, pp[1]]} rotation={[-1.5708, 0, 0]}>
+            <circleGeometry args={[pp[2], 20]} />
+            <meshStandardMaterial color="#2b3a4a" roughness={0.15} metalness={0.4} transparent opacity={0.5} />
+          </mesh>
+        ))}
+        {([[-3.15, 1.5, "#b8555a"], [-3.15, 1.02, "#c9a227"], [3.35, 1.38, "#3f7f9c"]] as [number, number, string][]).map((po, i) => (
+          <mesh key={"po" + i} position={[po[0], po[1], -1.05]}>
+            <boxGeometry args={[0.42, 0.6, 0.03]} />
+            <meshStandardMaterial color={po[2]} roughness={0.9} />
+          </mesh>
+        ))}
+      </group>
+      {/* city folk watching the mockery beat */}
+      <LilRobot env={env} frame={frame} x={-2.35} z={-0.85} ry={0.5} delay={0} k={5} from={690} />
+      <LilRobot env={env} frame={frame} x={2.05} z={-0.78} ry={-0.6} delay={0} k={6} from={706} />
+      <LilRobot env={env} frame={frame} x={-0.8} z={-1.1} ry={0.2} delay={0} k={7} from={722} />
       <Robot frame={frame} env={env} />
       {/* biji yang berkilau di debu, sebelum diambil (adegan 1-3) */}
       {frame < 352 ? (
