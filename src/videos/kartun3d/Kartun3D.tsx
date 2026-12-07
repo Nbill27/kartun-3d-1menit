@@ -10,7 +10,7 @@ import { envAt, isCut, FPS } from "./story";
 import { CAPS } from "./captions";
 
 const VIGNETTE =
-  "radial-gradient(120% 78% at 50% 44%, rgba(0,0,0,0) 38%, rgba(8,10,16,0.46) 74%, rgba(4,6,10,0.8) 100%)";
+  "radial-gradient(120% 78% at 50% 44%, rgba(0,0,0,0) 38%, rgba(8,10,16,0.36) 76%, rgba(4,6,10,0.66) 100%)";
 
 type Word = { w: string; s: number; e: number };
 
@@ -55,20 +55,20 @@ export const Kartun3D: React.FC = () => {
     group = { words: words.slice(a, b + 1), active: gi - a };
   }
 
-  let size = 0.046 * 1920;
+  let size = 0.031 * 1920;        // reference captions are small and clean
   if (group) {
     const line = group.words.map((w) => w.w).join(" ");
-    while (measure(line, size) > 0.62 * 1080 && size > 26) size -= 2;
+    while (measure(line, size) > 0.66 * 1080 && size > 22) size -= 2;
   }
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#070a0e" }}>
-      <AbsoluteFill style={{ transform: "scale(" + punch + ")" }}>
+      <AbsoluteFill style={{ transform: "scale(" + punch + ")", filter: "contrast(1.17) saturate(1.34) brightness(1.06)" }}>
         <World3D frame={frame} />
       </AbsoluteFill>
 
       {/* dark cinematic grade: crush the shadows cool, keep the low sun warm */}
-      <AbsoluteFill style={{ backgroundColor: "#0a1420", opacity: 0.43 - warm * 0.07, pointerEvents: "none" }} />
+      <AbsoluteFill style={{ backgroundColor: "#0a1420", opacity: 0.20 - warm * 0.05, pointerEvents: "none" }} />
       <AbsoluteFill
         style={{
           backgroundImage: "linear-gradient(to bottom, rgba(255,164,86," + (0.14 + warm * 0.12).toFixed(3) + "), rgba(0,0,0,0) 62%)",
@@ -90,13 +90,13 @@ export const Kartun3D: React.FC = () => {
 
       {/* word-by-word captions, burned in (reference style) */}
       {group ? (
-        <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 0.6 * 1920 }}>
+        <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 0.665 * 1920 }}>
           <div
             style={{
               display: "flex",
               gap: size * 0.28,
-              fontFamily: "'Arial Black', Arial, sans-serif",
-              fontWeight: 900,
+              fontFamily: "Helvetica, Arial, sans-serif",
+              fontWeight: 700,
               fontSize: size,
               lineHeight: 1,
               letterSpacing: size * 0.01,
@@ -107,14 +107,14 @@ export const Kartun3D: React.FC = () => {
               <span
                 key={i}
                 style={{
-                  color: i === group!.active ? "#ffd166" : "#ffffff",
-                  WebkitTextStroke: size * 0.055 + "px #10100f",
-                  textShadow: size * 0.045 + "px " + size * 0.045 + "px 0 #10100f",
-                  transform: "scale(" + (i === group!.active ? 1.06 : 1) + ")",
+                  color: "#ffffff",
+                  textShadow: "0 " + size * 0.06 + "px " + size * 0.16 + "px rgba(0,0,0,0.85)",
+                  transform: "scale(" + (i === group!.active ? 1.04 : 1) + ")",
+                  opacity: i === group!.active ? 1 : 0.9,
                   display: "inline-block",
                 }}
               >
-                {w.w}
+                {w.w.toLowerCase()}
               </span>
             ))}
           </div>
