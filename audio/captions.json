@@ -1,182 +1,167 @@
 [
  {
-  "text": "The city was",
+  "text": "Nobody plants anything",
   "start": 0.2,
-  "end": 0.925
+  "end": 1.304
  },
  {
-  "text": "all grey.",
-  "start": 0.925,
-  "end": 1.483
+  "text": "in this city.",
+  "start": 1.304,
+  "end": 1.977
  },
  {
-  "text": "Dust, dust, and",
+  "text": "This guy sweeps",
   "start": 2.8,
-  "end": 3.823
+  "end": 4.047
  },
  {
-  "text": "more dust. The",
-  "start": 3.823,
-  "end": 4.782
+  "text": "dust. All day",
+  "start": 4.047,
+  "end": 5.139
  },
  {
-  "text": "little sweeper swept",
-  "start": 4.782,
-  "end": 6.125
- },
- {
-  "text": "it all.",
-  "start": 6.125,
-  "end": 6.637
+  "text": "long.",
+  "start": 5.139,
+  "end": 5.607
  },
  {
   "text": "Then one day,",
   "start": 5.667,
-  "end": 6.398
+  "end": 6.278
  },
  {
-  "text": "deep in the",
-  "start": 6.398,
-  "end": 7.025
+  "text": "he found something",
+  "start": 6.278,
+  "end": 7.109
  },
  {
-  "text": "dust, something began",
-  "start": 7.025,
-  "end": 8.174
- },
- {
-  "text": "to shine.",
-  "start": 8.174,
-  "end": 8.697
+  "text": "in the dust.",
+  "start": 7.109,
+  "end": 7.677
  },
  {
   "text": "A seed. The",
   "start": 11.0,
-  "end": 11.768
+  "end": 11.835
  },
  {
-  "text": "very last seed",
-  "start": 11.768,
-  "end": 12.728
+  "text": "last one in",
+  "start": 11.835,
+  "end": 12.67
  },
  {
-  "text": "in the whole",
-  "start": 12.728,
-  "end": 13.559
+  "text": "the whole city.",
+  "start": 12.67,
+  "end": 13.783
+ },
+ {
+  "text": "So he did",
+  "start": 16.667,
+  "end": 17.121
+ },
+ {
+  "text": "the one thing",
+  "start": 17.121,
+  "end": 17.757
+ },
+ {
+  "text": "this city never",
+  "start": 17.757,
+  "end": 18.484
+ },
+ {
+  "text": "does.",
+  "start": 18.484,
+  "end": 18.757
+ },
+ {
+  "text": "He planted it.",
+  "start": 22.4,
+  "end": 23.634
+ },
+ {
+  "text": "Right in a",
+  "start": 23.634,
+  "end": 24.539
+ },
+ {
+  "text": "crack. The city",
+  "start": 24.539,
+  "end": 25.856
+ },
+ {
+  "text": "laughed.",
+  "start": 25.856,
+  "end": 26.597
+ },
+ {
+  "text": "Then the sky",
+  "start": 30.667,
+  "end": 31.932
+ },
+ {
+  "text": "opened. Rain. All",
+  "start": 31.932,
+  "end": 33.685
+ },
+ {
+  "text": "night.",
+  "start": 33.685,
+  "end": 34.367
+ },
+ {
+  "text": "Next morning, that",
+  "start": 36.167,
+  "end": 37.141
+ },
+ {
+  "text": "crack was green.",
+  "start": 37.141,
+  "end": 38.013
+ },
+ {
+  "text": "Then the street.",
+  "start": 43.167,
+  "end": 44.364
+ },
+ {
+  "text": "Then the whole",
+  "start": 44.364,
+  "end": 45.421
  },
  {
   "text": "city.",
-  "start": 13.559,
-  "end": 13.943
+  "start": 45.421,
+  "end": 45.843
  },
  {
-  "text": "So the sweeper",
-  "start": 16.667,
-  "end": 17.381
- },
- {
-  "text": "planted it in",
-  "start": 17.381,
-  "end": 18.049
- },
- {
-  "text": "a crack in",
-  "start": 18.049,
-  "end": 18.573
- },
- {
-  "text": "the pavement.",
-  "start": 18.573,
-  "end": 19.24
- },
- {
-  "text": "That night the",
-  "start": 22.4,
-  "end": 23.153
- },
- {
-  "text": "sky opened, and",
-  "start": 23.153,
-  "end": 23.956
- },
- {
-  "text": "the rain came",
-  "start": 23.956,
-  "end": 24.659
- },
- {
-  "text": "down.",
-  "start": 24.659,
-  "end": 24.96
- },
- {
-  "text": "By morning, the",
-  "start": 30.667,
-  "end": 31.515
- },
- {
-  "text": "seed had woken",
-  "start": 31.515,
-  "end": 32.311
- },
- {
-  "text": "up.",
-  "start": 32.311,
-  "end": 32.523
- },
- {
-  "text": "It grew, and",
-  "start": 36.167,
-  "end": 36.846
- },
- {
-  "text": "the grey city",
-  "start": 36.846,
-  "end": 37.578
- },
- {
-  "text": "started to breathe.",
-  "start": 37.578,
-  "end": 38.623
- },
- {
-  "text": "Green spread through",
-  "start": 43.167,
-  "end": 44.138
- },
- {
-  "text": "every street and",
-  "start": 44.138,
-  "end": 44.925
- },
- {
-  "text": "every crack.",
-  "start": 44.925,
-  "end": 45.527
- },
- {
-  "text": "And the little",
+  "text": "Turns out one",
   "start": 50.0,
-  "end": 50.756
+  "end": 50.677
  },
  {
-  "text": "sweeper was not",
-  "start": 50.756,
-  "end": 51.563
+  "text": "tiny seed beats",
+  "start": 50.677,
+  "end": 51.45
  },
  {
-  "text": "alone any more.",
-  "start": 51.563,
-  "end": 52.37
+  "text": "a whole city.",
+  "start": 51.45,
+  "end": 52.127
  },
  {
-  "text": "Colour came back",
+  "text": "One seed. That",
   "start": 56.067,
-  "end": 56.847
+  "end": 57.286
  },
  {
-  "text": "to the city.",
-  "start": 56.847,
-  "end": 57.443
+  "text": "is all it",
+  "start": 57.286,
+  "end": 58.099
+ },
+ {
+  "text": "took.",
+  "start": 58.099,
+  "end": 58.587
  }
 ]
