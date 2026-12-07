@@ -234,7 +234,7 @@ const Card: React.FC<{ h: number; pose: Pose; night: number; variant?: number; f
     return t;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.35, roughness: 0.92, metalness: 0, side: THREE.DoubleSide }), [tex]);
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: tex, color: night > 0.45 ? "#ccd9ec" : "#fdfbf6", transparent: true, alphaTest: 0.35, side: THREE.DoubleSide }), [tex, night]);
   const geo = useMemo(() => new THREE.PlaneGeometry(h * 0.6, h), [h]);
   useFrame(({ camera }) => {
     const cv = tex.image as HTMLCanvasElement;
@@ -247,7 +247,7 @@ const Card: React.FC<{ h: number; pose: Pose; night: number; variant?: number; f
       if (flip) m.rotateY(flip);
     }
   });
-  return <mesh ref={mesh} geometry={geo} material={mat} position={[0, SOLE / DH * h - h * 0.5, 0]} />;
+  return <mesh ref={mesh} castShadow geometry={geo} material={mat} position={[0, SOLE / DH * h - h * 0.5, 0]} />;
 };
 
 /** long fake ground shadow along the low sun, offset away from it */
